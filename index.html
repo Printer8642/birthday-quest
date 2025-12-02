@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 16 LVL UNLOCKED!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ФОН -->
+    <div class="pixel-bg"></div>
+    <div class="floating-pixels"></div>
+
+    <!-- УРОВЕНЬ 1: СТАРТ -->
+    <section id="level1" class="level active">
+        <div class="container">
+            <div class="start-screen">
+                <div class="pixel-border">
+                    <h1 class="pixel-text">🎮 SYSTEM ALERT 🎮</h1>
+                    <div class="glitch-container">
+                        <p class="glitch-text" data-text="LEVEL 16 UNLOCKED">LEVEL 16 UNLOCKED</p>
+                    </div>
+                    
+                    <div class="character-card">
+                        <div class="character-avatar">
+                            <div class="avatar-icon">👸</div>
+                            <div class="level-badge">LVL 16</div>
+                        </div>
+                        
+                        <div class="character-info">
+                            <h2>КТО СЕГОДНЯ ПРОКАЧАЛСЯ?</h2>
+                            <div class="name-input-wrapper">
+                                <input type="text" id="playerName" 
+                                       placeholder="Введи имя героя..." 
+                                       maxlength="20"
+                                       autocomplete="off">
+                                <div class="input-effect"></div>
+                            </div>
+                            <p class="hint">Имя появится во всём квесте</p>
+                        </div>
+                    </div>
+                    
+                    <div class="start-instructions">
+                        <div class="instruction">
+                            <div class="inst-icon">1</div>
+                            <p>Пройди <span class="highlight">пинг-понг баттл</span></p>
+                        </div>
+                        <div class="instruction">
+                            <div class="inst-icon">2</div>
+                            <p>Узнай свои <span class="highlight">супер-статы</span></p>
+                        </div>
+                        <div class="instruction">
+                            <div class="inst-icon">3</div>
+                            <p>Получи <span class="highlight">крутые пожелания</span></p>
+                        </div>
+                    </div>
+                    
+                    <button id="startGameBtn" class="pixel-button start-button">
+                        <span class="button-text">
+                            <i class="fas fa-play"></i> START QUEST
+                        </span>
+                        <span class="button-glow"></span>
+                    </button>
+                    
+                    <div class="press-start">
+                        <p>Нажми <kbd>ENTER</kbd> для старта</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- УРОВЕНЬ 2: ПИНГ-ПОНГ ИГРА -->
+    <section id="level2" class="level">
+        <div class="container">
+            <div class="game-screen">
+                <div class="game-header">
+                    <h2 class="game-title">🎮 PING-PONG BATTLE</h2>
+                    <div class="game-subtitle">Победи скуку, активируй веселье!</div>
+                </div>
+                
+                <div class="game-wrapper">
+                    <!-- ИГРОВОЕ ПОЛЕ -->
+                    <div class="pong-table">
+                        <div class="middle-line"></div>
+                        
+                        <!-- ИГРОК -->
+                        <div class="paddle player-paddle" id="playerPaddle">
+                            <div class="paddle-label">
+                                <span class="player-label" id="currentPlayer">ИГРОК</span>
+                            </div>
+                        </div>
+                        
+                        <!-- МЯЧ -->
+                        <div class="ball" id="ball">
+                            <div class="ball-inner"></div>
+                        </div>
+                        
+                        <!-- КОМПЬЮТЕР -->
+                        <div class="paddle computer-paddle" id="computerPaddle">
+                            <div class="paddle-label">
+                                <span class="computer-label">СКУКА</span>
+                            </div>
+                        </div>
+                        
+                        <!-- СЧЁТ -->
+                        <div class="score-board">
+                            <div class="score-player">
+                                <span class="score-label">ИГРОК</span>
+                                <span class="score-value" id="playerScore">0</span>
+                            </div>
+                            <div class="score-vs">:</div>
+                            <div class="score-computer">
+                                <span class="score-label">СКУКА</span>
+                                <span class="score-value" id="computerScore">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- УПРАВЛЕНИЕ -->
+                    <div class="game-controls">
+                        <div class="controls-info">
+                            <p><i class="fas fa-keyboard"></i> Управление:</p>
+                            <div class="keys">
+                                <kbd>W</kbd> <kbd>S</kbd> или <kbd>↑</kbd> <kbd>↓</kbd>
+                            </div>
+                            <p>Цель: набрать 5 очков!</p>
+                        </div>
+                        
+                        <div class="controls-buttons">
+                            <button id="serveBtn" class="pixel-button small">
+                                <i class="fas fa-play-circle"></i> ПОДАЧА
+                            </button>
+                            <button id="powerShot" class="pixel-button small power">
+                                <i class="fas fa-bolt"></i> СИЛОВОЙ УДАР
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="game-tip">
+                        <p><i class="fas fa-lightbulb"></i> Подсказка: удерживай клавишу для сильного удара!</p>
+                    </div>
+                </div>
+                
+                <button id="nextStats" class="pixel-button continue-btn" style="display: none;">
+                    <i class="fas fa-chart-line"></i> ПОСМОТРЕТЬ СТАТИСТИКУ
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- УРОВЕНЬ 3: СТАТИСТИКА -->
+    <section id="level3" class="level">
+        <div class="container">
+            <div class="stats-screen">
+                <div class="stats-header">
+                    <h2 class="stats-title">📊 CHARACTER STATS</h2>
+                    <div class="stats-subtitle">Твои суперсилы на 16 уровне</div>
+                </div>
+                
+                <div class="character-display">
+                    <div class="character-model">
+                        <div class="model-avatar">
+                            <div class="avatar-glitch" id="statsAvatar">👸</div>
+                            <div class="level-display">LEVEL <span class="level-number">16</span></div>
+                        </div>
+                        <div class="character-name" id="statsName">ИМЯ</div>
+                    </div>
+                    
+                    <div class="stats-container">
+                        <!-- СТАТЫ БУДУТ ДОБАВЛЕНЫ СКРИПТОМ -->
+                        <div class="stats-grid" id="statsGrid">
+                            <!-- JavaScript заполнит -->
+                        </div>
+                        
+                        <div class="special-ability">
+                            <div class="ability-icon">⚡</div>
+                            <div class="ability-info">
+                                <h3>SPECIAL ABILITY UNLOCKED</h3>
+                                <p class="ability-name" id="specialAbility">Энергия Sweet 16</p>
+                                <p class="ability-desc">Бесконечный запас веселья и крутости!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="achievement">
+                    <div class="achievement-icon">🏆</div>
+                    <div class="achievement-text">
+                        <h3>ACHIEVEMENT UNLOCKED!</h3>
+                        <p>"Легенда 16-го уровня" - доступно только избранным!</p>
+                    </div>
+                </div>
+                
+                <button id="nextWishes" class="pixel-button continue-btn">
+                    <i class="fas fa-gift"></i> ПОЛУЧИТЬ ПОЖЕЛАНИЯ
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- УРОВЕНЬ 4: ПОЖЕЛАНИЯ -->
+    <section id="level4" class="level">
+        <div class="container">
+            <div class="wishes-screen">
+                <div class="wishes-header">
+                    <h2 class="wishes-title">✨ LEVEL 16 REWARDS</h2>
+                    <div class="wishes-subtitle">Крутые бонусы за прокачку!</div>
+                </div>
+                
+                <div class="celebration-area">
+                    <!-- КОНФЕТТИ ЗДЕСЬ -->
+                    <div class="confetti-container" id="confettiContainer"></div>
+                    
+                    <div class="birthday-number">
+                        <span class="number-glitch">16</span>
+                    </div>
+                    
+                    <div class="congrats-message">
+                        <h3 class="congrats-to" id="congratsName">[ИМЯ]</h3>
+                        <p class="congrats-text">Ты достигла максимального уровня крутости! 🎉</p>
+                    </div>
+                </div>
+                
+                <div class="wishes-container">
+                    <div class="wish-category">
+                        <h4><i class="fas fa-gamepad"></i> ГЕЙМЕРСКИЕ ПОЖЕЛАНИЯ</h4>
+                        <div class="wish-list">
+                            <div class="wish-item">
+                                <div class="wish-icon">🎯</div>
+                                <p>Чтобы <strong>попадание в цель</strong> было 100%</p>
+                            </div>
+                            <div class="wish-item">
+                                <div class="wish-icon">💾</div>
+                                <p>Чтобы <strong>сохранения</strong> перед важными выборами</p>
+                            </div>
+                            <div class="wish-item">
+                                <div class="wish-icon">🚀</div>
+                                <p>Чтобы <strong>скорость прокачки</strong> была максимальной</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="wish-category">
+                        <h4><i class="fas fa-heart"></i> ЖИЗНЕННЫЕ ПОЖЕЛАНИЯ</h4>
+                        <div class="wish-list">
+                            <div class="wish-item">
+                                <div class="wish-icon">✨</div>
+                                <p>Чтобы <strong>удача</strong> была перманентным баффом</p>
+                            </div>
+                            <div class="wish-item">
+                                <div class="wish-icon">🛡️</div>
+                                <p>Чтобы <strong>иммунитет к проблемам</strong> всегда активен</p>
+                            </div>
+                            <div class="wish-item">
+                                <div class="wish-icon">🎵</div>
+                                <p>Чтобы <strong>саундтрек жизни</strong> был только хит</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="main-wish">
+                        <div class="main-wish-icon">🌟</div>
+                        <div class="main-wish-text">
+                            <h3>ГЛАВНЫЙ ПРИЗ 16-ГО УРОВНЯ:</h3>
+                            <p class="big-wish">Пусть этот год будет как open-world игра с кучей сайд-квестов, эпичными победиями и возможностью сохраняться в лучшие моменты!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="final-code">
+                    <p>СЕКРЕТНЫЙ КОД АКТИВАЦИИ:</p>
+                    <div class="code-box">
+                        <span class="code-text" id="secretCode">[ИМЯ]_SWEET16_ACTIVATED</span>
+                        <button class="copy-btn" onclick="copyCode()">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <p class="code-hint">Сохрани этот код как доказательство крутости!</p>
+                </div>
+                
+                <div class="final-actions">
+                    <button id="restartBtn" class="pixel-button">
+                        <i class="fas fa-redo"></i> ПРОЙТИ ЕЩЁ РАЗ
+                    </button>
+                    <button id="shareBtn" class="pixel-button share">
+                        <i class="fas fa-share-alt"></i> ПОДЕЛИТЬСЯ
+                    </button>
+                </div>
+                
+                <div class="credits">
+                    <p>Квест создан с ❤️ специально для самого крутого 16-го уровня!</p>
+                    <p class="pixel-font">GAME OVER? JUST BEGINNING!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- АУДИО -->
+    <audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" preload="auto"></audio>
+    <audio id="pongSound" src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3" preload="auto"></audio>
+    <audio id="winSound" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" preload="auto"></audio>
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-game-level-music-689.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- СКРИПТЫ -->
+    <script src="script.js"></script>
+    
+    <script>
+        // iOS fullscreen fix
+        if (navigator.userAgent.match(/iPhone|iPad|iPod/i)) {
+            document.querySelector('meta[name="viewport"]').setAttribute('content', 
+                'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
+        }
+    </script>
+</body>
+</html>
